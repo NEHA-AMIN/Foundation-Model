@@ -104,3 +104,25 @@ extension Itinerary {
         ]
     )
 }
+
+// MARK: - Real-time hotel suggestions helpers
+
+extension Itinerary {
+    /// Fetch top-rated hotels near the itinerary's destination name using Google Places.
+    /// - Parameters:
+    ///   - limit: Maximum number of results to return.
+    /// - Returns: An array of `HotelSuggestion` sorted by rating (and review count as tiebreaker).
+    func fetchTopHotels(limit: Int = 5) async throws -> [HotelSuggestion] {
+        try await GooglePlacesService.shared.fetchTopHotels(near: destinationName, limit: limit)
+    }
+}
+
+extension DayPlan {
+    /// Fetch top-rated hotels near this day plan's destination using Google Places.
+    /// - Parameters:
+    ///   - limit: Maximum number of results to return.
+    /// - Returns: An array of `HotelSuggestion` sorted by rating (and review count as tiebreaker).
+    func fetchTopHotels(limit: Int = 5) async throws -> [HotelSuggestion] {
+        try await GooglePlacesService.shared.fetchTopHotels(near: destination, limit: limit)
+    }
+}
